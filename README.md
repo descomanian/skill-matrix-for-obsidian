@@ -26,6 +26,7 @@ Works in Reading view on desktop and mobile. The layout adapts to narrow screens
 | <img src="docs/job-check.png" alt="Job check: pasted job ad with matching skills, gaps and matching stories" width="380"> | <img src="docs/stories.png" alt="Story bank with one STAR story" width="380"> |
 
 | New skill | New story | New application |
+| Applications | Base with table and card views for all applications, grouped by status (needs the Bases core plugin, Obsidian 1.9+) |
 |---|---|---|
 | <img src="docs/new-skill.png" alt="New skill input form" width="250"> | <img src="docs/new-story.png" alt="New story input form with skill chips" width="250"> | <img src="docs/new-application.png" alt="New application input form with pasted job ad" width="250"> |
 

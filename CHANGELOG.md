@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+- New `Applications.base`: manage all applications as a table (all / still open) or as cards grouped by status. Needs the Bases core plugin (Obsidian 1.9+); older versions simply ignore the file.
+- New application form has a status field; Skills page has an Applications button.
+- Example applications now have a status.
+
 ## 1.1.2
 - No change to the plugin. The release workflow now creates the release as a draft, attaches `main.js` and `manifest.json`, and only then publishes it, so the files are always there when the release appears.
 
