@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.2
+- No change to the plugin. The release workflow now creates the release as a draft, attaches `main.js` and `manifest.json`, and only then publishes it, so the files are always there when the release appears.
+
 ## 1.1.1
 - Added `package-lock.json` so the build can be reproduced exactly (`npm ci`, then `npm run build`).
 
