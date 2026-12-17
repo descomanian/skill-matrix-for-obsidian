@@ -4,21 +4,31 @@ on:
     tags: ["*"]
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build vault-ready ZIP
-        run: |
-          mkdir -p build/.obsidian/plugins/skill-matrix
-          cp main.js manifest.json build/.obsidian/plugins/skill-matrix/
-          cp -r vault-template/Skills build/Skills
-          cd build && zip -r ../skill-matrix-vault-template.zip . && cd ..
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build main.js
+        run: npm run build
+      - name: Check main.js matches the committed file
+        run: git diff --exit-code -- main.js
+      - name: Check tag matches manifest version
+        run: test "$GITHUB_REF_NAME" = "$(node -p "require('./manifest.json').version")"
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            main.js
+            manifest.json
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            skill-matrix-vault-template.zip
             main.js
             manifest.json
