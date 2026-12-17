@@ -13,6 +13,7 @@ Track what you can do, see where your gaps are, and keep the stories that prove 
 | **Skills** | Your matrix by category with levels. Change a level straight from the list. Shows the gaps: skills that show up often in your applications but where you only have a basic level. |
 | **New skill** | Input form (no pop-ups). Creates one note per skill. |
 | **New story** | Input form for STAR stories (situation, task, action, result) linked to your skills. |
+| **New application** | Input form for an application (company, job title, date, optional pasted job ad). |
 | **Stories** | Your story bank. |
 | **Job check** | Paste a job ad or title. You see matching skills, gaps and the stories that fit. |
 
@@ -24,9 +25,13 @@ Works in Reading view on desktop and mobile. The layout adapts to narrow screens
 |---|---|
 | <img src="docs/job-check.png" alt="Job check: pasted job ad with matching skills, gaps and matching stories" width="380"> | <img src="docs/stories.png" alt="Story bank with one STAR story" width="380"> |
 
-| New skill | New story | Light theme |
+| New skill | New story | New application |
 |---|---|---|
-| <img src="docs/new-skill.png" alt="New skill input form" width="250"> | <img src="docs/new-story.png" alt="New story input form with skill chips" width="250"> | <img src="docs/skills-light.png" alt="Skills page in a light theme" width="250"> |
+| <img src="docs/new-skill.png" alt="New skill input form" width="250"> | <img src="docs/new-story.png" alt="New story input form with skill chips" width="250"> | <img src="docs/new-application.png" alt="New application input form with pasted job ad" width="250"> |
+
+| Light theme |
+|---|
+| <img src="docs/skills-light.png" alt="Skills page in a light theme" width="250"> |
 
 The screenshots show the sample data from `examples/`.
 
@@ -54,7 +59,7 @@ The screenshots show the sample data from `examples/`.
 2. **Skills**: your matrix. Pick levels from the drop-down.
 3. **New story**: write a STAR story and tick the skills it proves.
 4. **Job check**: paste a job ad to see what matches and where you have gaps.
-5. Optional: add applications (see below) so the matrix can count how often each skill is asked for.
+5. **New application**: optional. Add the jobs you applied for, with the pasted job ad if you like. The matrix then counts how often each skill is asked for, and the job check can load the application.
 
 ### Search terms
 Each skill has `keywords`. The job check and the application counts match these words in the text (whole words, case-insensitive). Add synonyms, for example `k8s` for Kubernetes.
@@ -93,6 +98,7 @@ tags: [application]
 company: "Example Corp"
 role: "Platform Engineer"
 sent: 2026-01-15
+ad: "Job ad text (optional)"
 ```
 
 ## Change folders or wording
