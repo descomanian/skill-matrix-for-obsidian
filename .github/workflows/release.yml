@@ -1,7 +1,6 @@
 name: Release
 on:
-  push:
-    tags: ["*"]
+  workflow_dispatch:
 permissions:
   contents: write
   id-token: write
@@ -20,17 +19,22 @@ jobs:
           npm run build
       - name: Check main.js matches the committed file
         run: git diff --exit-code -- main.js
-      - name: Check tag matches manifest version
-        run: test "$GITHUB_REF_NAME" = "$(node -p "require('./manifest.json').version")"
+      - name: Read version from manifest.json
+        id: v
+        run: echo "version=$(node -p "require('./manifest.json').version")" >> "$GITHUB_OUTPUT"
       - name: Attest build provenance
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
             main.js
             manifest.json
-      - name: Publish release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            main.js
-            manifest.json
+      - name: Create draft release with the files attached
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: gh release create "$VERSION" main.js manifest.json --draft --target "$GITHUB_SHA" --title "$VERSION" --notes "See CHANGELOG.md"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: gh release edit "$VERSION" --draft=false
