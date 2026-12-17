@@ -7,7 +7,7 @@ Track what you can do, where your gaps are and which stories back your skills up
 
 ## Pages
 - **Skills**: your matrix by category. Change a level straight from the list.
-- **New skill** / **New story**: input pages, no pop-ups.
+- **New skill** / **New story** / **New application**: input pages, no pop-ups.
 - **Stories**: your story bank (STAR: situation, task, action, result).
 - **Job check**: paste a job ad, see matching skills, gaps and stories.
 
@@ -27,7 +27,7 @@ keywords:             # used by the job check
   - "docker"
 ```
 
-Optional: put notes with `tags: [application]`, `company`, `role` and `sent` into `Skills/Data/Applications/`. The matrix then counts how often each skill appears in your applications.
+Applications are optional. Use **New application** (company, job title, date and, if you like, the pasted job ad). The matrix then counts how often each skill appears in your applications, and the job check can load them. You can also create the notes by hand: `tags: [application]`, `company`, `role`, `sent` and optionally `ad` (the job ad text) in `Skills/Data/Applications/`.
 
 ## Trouble?
 - Cards missing, code shown instead: enable the **Skill Matrix** plugin (Settings → Community plugins) and open the page in Reading view.

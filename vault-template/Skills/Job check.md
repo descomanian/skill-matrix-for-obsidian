@@ -33,5 +33,5 @@ const render = () => {
   $("out").innerHTML = `<div class="card"><span class="lab">Matching skills (${good.length})</span>${rows(good)}</div><div class="card"><span class="lab">Gaps: asked for, but only basic or not set (${gap.length})</span>${rows(gap)}</div><div class="card"><span class="lab">Matching stories (${ss.length})</span>${ss.length ? ss.map(x => `<div class="r"><a class="internal-link" data-href="${esc(x.st.file.path)}" href="${esc(x.st.file.path)}">${esc(x.st.title || x.st.file.name)}</a><span>${x.n} skill(s)</span></div>`).join("") : "<span style='color:var(--text-muted)'>No story for these skills yet. Create one if the job matters to you.</span>"}</div>`;
 };
 $("t").oninput = render;
-$("sel").onchange = () => { const p = bw.find(x => x.file.path === $("sel").value); if (p) { $("t").value = `${p.company} ${p.role}`; render(); } };
+$("sel").onchange = () => { const p = bw.find(x => x.file.path === $("sel").value); if (p) { $("t").value = `${p.company} ${p.role}${p.ad ? "\n\n" + p.ad : ""}`; render(); } };
 ```
