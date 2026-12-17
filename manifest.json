@@ -1,0 +1,10 @@
+{
+  "id": "skill-matrix",
+  "name": "Skill Matrix",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Skill matrix, story bank and job check as pages in your vault. Self-contained, no Dataview needed.",
+  "author": "descomanian",
+  "authorUrl": "https://github.com/descomanian",
+  "isDesktopOnly": false
+}
