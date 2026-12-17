@@ -15,7 +15,9 @@ jobs:
         with:
           node-version: 20
       - name: Build main.js
-        run: npm run build
+        run: |
+          npm ci
+          npm run build
       - name: Check main.js matches the committed file
         run: git diff --exit-code -- main.js
       - name: Check tag matches manifest version
