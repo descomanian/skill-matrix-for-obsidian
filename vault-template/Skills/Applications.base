@@ -1,0 +1,58 @@
+filters:
+  and:
+    - file.inFolder("Skills/Data/Applications")
+    - file.hasTag("application")
+formulas:
+  days_ago: 'if(sent, (today() - date(sent)).days, "")'
+  job_ad: 'if(ad, "✅", "")'
+properties:
+  note.company:
+    displayName: Company
+  note.role:
+    displayName: Job title
+  note.sent:
+    displayName: Sent
+  note.status:
+    displayName: Status
+  formula.days_ago:
+    displayName: Days ago
+  formula.job_ad:
+    displayName: Job ad
+views:
+  - type: table
+    name: All applications
+    order:
+      - note.company
+      - note.role
+      - note.status
+      - note.sent
+      - formula.days_ago
+      - formula.job_ad
+    sort:
+      - property: note.sent
+        direction: DESC
+  - type: table
+    name: Still open
+    filters:
+      and:
+        - 'status != "rejected"'
+        - 'status != "withdrawn"'
+    order:
+      - note.company
+      - note.role
+      - note.status
+      - note.sent
+      - formula.days_ago
+    sort:
+      - property: note.sent
+        direction: DESC
+  - type: cards
+    name: By status
+    groupBy:
+      property: note.status
+      direction: ASC
+    order:
+      - note.company
+      - note.role
+      - note.sent
+      - formula.job_ad
