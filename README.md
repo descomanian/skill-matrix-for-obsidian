@@ -41,16 +41,11 @@ The screenshots show the sample data from `examples/`.
 
 ## Install
 
-**Option A: release ZIP (recommended)**
-1. Download `skill-matrix-vault-template.zip` from the [latest release](../../releases/latest).
-2. Unzip it into the **root folder of your vault**. This creates the `Skills` folder and `.obsidian/plugins/skill-matrix`. If you cannot see `.obsidian`, show hidden files.
-3. In Obsidian open Settings → Community plugins, press refresh, and enable **Skill Matrix**.
-4. Open `Skills/Skills`.
-
-**Option B: from the repo**
-1. Copy `main.js` and `manifest.json` to `<your vault>/.obsidian/plugins/skill-matrix/`.
-2. Copy the folder `vault-template/Skills` to `<your vault>/Skills`.
-3. Enable the plugin as above.
+1. On GitHub press **Code → Download ZIP** and unzip it, or take `main.js` and `manifest.json` from the [latest release](../../releases/latest).
+2. Copy `main.js` and `manifest.json` to `<your vault>/.obsidian/plugins/skill-matrix/` (create the folder). If you cannot see `.obsidian`, show hidden files.
+3. Copy the folder `vault-template/Skills` to `<your vault>/Skills`.
+4. In Obsidian open Settings → Community plugins, press refresh, and enable **Skill Matrix**.
+5. Open `Skills/Skills`.
 
 **Try it with sample data:** copy `examples/Skills/Data` over `<your vault>/Skills/Data`. Delete the sample notes when you are done.
 
@@ -126,3 +121,6 @@ Like Dataview's JS queries, the plugin **runs code that is written in your notes
 
 ## License
 MIT, see [LICENSE](LICENSE).
+
+## Build
+`main.js` is generated from `src/main.js`: run `npm run build` (Node 18 or newer, no dependencies). The release workflow rebuilds it, checks it matches the committed file, and attaches a GitHub artifact attestation.
