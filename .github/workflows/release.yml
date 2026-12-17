@@ -1,0 +1,24 @@
+name: Release
+on:
+  push:
+    tags: ["*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build vault-ready ZIP
+        run: |
+          mkdir -p build/.obsidian/plugins/skill-matrix
+          cp main.js manifest.json build/.obsidian/plugins/skill-matrix/
+          cp -r vault-template/Skills build/Skills
+          cd build && zip -r ../skill-matrix-vault-template.zip . && cd ..
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            skill-matrix-vault-template.zip
+            main.js
+            manifest.json
